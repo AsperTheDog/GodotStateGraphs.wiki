@@ -1,10 +1,10 @@
 The plugin organizes itself with a clear hierarchy of components and objects that will help define the system
 
-### StateMachineNode
+## StateMachineNode
 
 The StateMachineNode is the actual node that will attach the behavior into the Scene. StateMachineNodes request a StateMachine resource that contains all the data of the State Machine. It additionally contains several flags and fields to customize the behavior of the State Machine at runtime
 
-#### Runtime Actions
+### Runtime Actions
 
 The StateMachineNode is the one in charge of executing the logic of the State Machine at runtime and, as such, it contains the logic related to the different runtime actions it can perform.
 - **Start**: This action will be called automatically on load if the `auto_start` flag is enabled, or on reset if the `auto_restart` flag is enabled. It can also be manually called with the `start_or_resume()` function if the State Machine is resetted. This action will start execution of the State Machine and, if appropriate, call the `_on_enter()` function of the starting node.
@@ -24,15 +24,15 @@ On every evaluation the State Machine will perform the following steps:
 - If the return value is a valid output value but no valid node is connected to that output, the State Machine halts.
 - If the return value is not a valid value or `frame_on_transition` is true, call `_on_eval()`.
 
-### StateMachine
+## StateMachine
 
 The StateMachine resource contains all the data related to a specific State Machine. Whenever a StateMachineNode containing a valid StateMachine resource is selected in the scene, the Graph UI will appear in the editor to allow the user to edit the State Machines. The only exposed variable of the StateMachine is the array of StateResources. Every StateResource defined in this array will (as long as it is a valid StateResource) create a new State option when generating nodes in the State Machine
 
-### StateResource
+## StateResource
 
 State resources are simple resource objects that contain the data of a State in the State Machine. They have three main exposed variables: The name of the State, the color of the connections, and a reference to the Script representing the State.
 
-### State
+## State
 
 States define the different types of nodes the State Machine can have. Every state is defined by a script of the following structure:
 ![image](https://github.com/AsperTheDog/GodotStateGraphs/assets/45227294/8544aa4b-2a0c-468b-867b-8126a6d96007)
@@ -46,18 +46,18 @@ When the `_on_check()` function returns, the value will trigger one of three beh
  - When the value returned is valid but there is no defined connection from the associated node output, the State Machine will halt
  - When the value returned is not valid, the State Machine will call `_on_eval()` and wait for the next evaluation
 
-### Node
+## Node
 
 Nodes are the instances of a specific State type. These are created and organized through the Graph UI and internally saved and handled by the StateMachine resource.
 The structure and components of a node are determined by the State that defines it. Following the example provided in the State section:
 ![image](https://github.com/AsperTheDog/GodotStateGraphs/assets/45227294/d53e7d3a-c5d9-493e-ac23-3a762416477e)
 
-### START node
+## START node
 
 This is a special node that will be always present automatically in every State Machine. It cannot be deleted or duplicated. It only contains one single output that can determine where the State Machine starts by connecting it to a node. If the START node is not connected to any other node, the State Machine will immediately halt on Start.  
 ![image](https://github.com/AsperTheDog/GodotStateGraphs/assets/45227294/d3495d6f-e066-40a3-a514-0d2e82b25a08)
 
-### JUMP node
+## JUMP node
 
 This special node lets contains two elements: An output and a String field called "keyword". When a JUMP node is created, it can be connected to any other node to define JUMP points. These points can be used to force the state machine to transition to the target node regardless of the current active node. To trigger a Jump, the function `jump_to()` must be called. This function will receive a keyword String and, optionally, two booleans to determine if the functions `_on_enter()` and `_on_exit()` should be called in the transition process.  
 ![image](https://github.com/AsperTheDog/GodotStateGraphs/assets/45227294/475d58ea-a02e-4313-8106-06e6b4a9ee40)
