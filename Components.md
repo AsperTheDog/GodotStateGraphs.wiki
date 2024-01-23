@@ -1,5 +1,3 @@
-# Components
-
 The plugin organizes itself with a clear hierarchy of components and objects that will help define the system
 
 ### StateMachineNode
